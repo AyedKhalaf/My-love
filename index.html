@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سنة جديدة سعيدة 2027 ✨</title>
+
+  <!-- Arabic Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Baked-in config placeholder for standalone exported HTML -->
+  <script id="baked-config-script">
+    window.__BAKED_LETTER_CONFIG__ = null;
+  </script>
+
+  <style>
+    /* =========================================================
+       1. THEME VARIABLES (4 LUXURIOUS THEMES)
+       ========================================================= */
+    :root,
+    body[data-theme="burgundy"] {
+      --bg-1: #16040a;
+      --bg-2: #330b1a;
+      --bg-3: #0b0205;
+      --env-main: #821d30;
+      --env-dark: #5e1120;
+      --env-flap: #9c243b;
+      --env-inner: #3d0914;
+      --accent: #f0cc78;
+      --accent-glow: rgba(240, 204, 120, 0.42);
+      --seal-1: #e11d48;
+      --seal-2: #991b1b;
+      --seal-ring: #fde68a;
+      --paper: #fdf8ee;
+      --paper-border: #dfc488;
+      --paper-ink: #381c22;
+      --btn-bg: rgba(130, 29, 48, 0.85);
+    }
+
+    body[data-theme="navy"] {
+      --bg-1: #040917;
+      --bg-2: #102044;
+      --bg-3: #02050d;
+      --env-main: #1b386e;
+      --env-dark: #11254d;
+      --env-flap: #254b8f;
+      --env-inner: #0b1833;
+      --accent: #f3d285;
+      --accent-glow: rgba(243, 210, 133, 0.42);
+      --seal-1: #d97706;
+      --seal-2: #92400e;
+      --seal-ring: #fef08a;
+      --paper: #fcfaf4;
+      --paper-border: #d8be84;
+      --paper-ink: #152238;
+      --btn-bg: rgba(27, 56, 110, 0.88);
+    }
+
+    body[data-theme="rose"] {
+      --bg-1: #1c0a13;
+      --bg-2: #3d1729;
+      --bg-3: #12060c;
+      --env-main: #b04668;
+      --env-dark: #872e4c;
+      --env-flap: #c7567a;
+      --env-inner: #611d35;
+      --accent: #ffd4df;
+      --accent-glow: rgba(255, 212, 223, 0.45);
+      --seal-1: #ec4899;
+      --seal-2: #9d174d;
+      --seal-ring: #fce7f3;
+      --paper: #fff9fa;
+      --paper-border: #f0b8c8;
+      --paper-ink: #471a2c;
+      --btn-bg: rgba(176, 70, 104, 0.85);
+    }
+
+    body[data-theme="emerald"] {
+      --bg-1: #03140f;
+      --bg-2: #0b3025;
+      --bg-3: #020b08;
+      --env-main: #145743;
+      --env-dark: #0c3d2f;
+      --env-flap: #1c7057;
+      --env-inner: #07261d;
+      --accent: #eed28c;
+      --accent-glow: rgba(238, 210, 140, 0.42);
+      --seal-1: #b45309;
+      --seal-2: #78350f;
+      --seal-ring: #fde68a;
+      --paper: #faf9f2;
+      --paper-border: #d4c08a;
+      --paper-ink: #112b23;
+      --btn-bg: rgba(20, 87, 67, 0.88);
+    }
+
+    /* =========================================================
+       2. BASE LAYOUT & DECORATIVE LAYERS (NON-BLOCKING)
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 25%, var(--bg-2) 0%, var(--bg-1) 60%, var(--bg-3) 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    /* Decorative Canvas & Petals MUST NOT block clicks */
+    #fx-canvas,
+    #petals-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #fx-canvas {
+      z-index: 1;
+    }
+
+    #petals-layer {
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    /* Floating Top Controls */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.1rem;
+      pointer-events: none;
+    }
+
+    .top-bar button {
+      pointer-events: auto;
+    }
+
+    /* =========================================================
+       3. MAIN STAGE & 3D INTERACTIVE ENVELOPE
+       ========================================================= */
+    .stage {
+      position: relative;
+      z-index: 15;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1rem 2.5rem;
+    }
+
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-stage.is-hidden {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+
+    /* Envelope Wrapper: Strictly Clickable */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 20;
+      width: min(92vw, 430px);
+      height: min(62vw, 285px);
+      perspective: 1200px;
+      cursor: pointer;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:not(.is-open):hover {
+      transform: translateY(-7px) scale(1.02);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: var(--env-inner);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.6),
+        0 0 38px var(--accent-glow);
+      transition: box-shadow 0.5s ease;
+    }
+
+    /* Peeking Paper Inside Envelope */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: var(--paper);
+      border-radius: 10px;
+      border: 1px solid var(--paper-border);
+      z-index: 2;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--paper-ink);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .envelope-wrapper.is-open .envelope-letter-peek {
+      transform: translateY(-56%);
+    }
+
+    /* Envelope Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: var(--env-dark);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: var(--env-dark);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: var(--env-main);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    }
+
+    .envelope-trim {
+      position: absolute;
+      inset: 7px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Top 3D Animated Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 5;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Recipient Plate */
+    .recipient-plate {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.35rem 1.35rem;
+      border-radius: 999px;
+      max-width: 82%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* Realistic Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--seal-1) 0%, var(--seal-2) 65%, #3b0410 100%);
+      border: 2px solid var(--seal-ring);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35),
+        0 0 22px var(--accent-glow);
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--seal-ring);
+      transition: transform 0.45s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.5);
+    }
+
+    .envelope-wrapper:not(.is-open):hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45) rotate(16deg);
+      opacity: 0;
+    }
+
+    /* Pulsing Open Hint */
+    .pulse-hint {
+      margin-top: 1.65rem;
+      color: var(--accent);
+      font-size: 0.98rem;
+      font-weight: 600;
+      animation: floatPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* =========================================================
+       4. EXPANDED LOVE LETTER CARD
+       ========================================================= */
+    .letter-card-container {
+      width: min(94vw, 660px);
+      max-height: 82vh;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      position: absolute;
+      transform: translateY(35px) scale(0.95);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+      z-index: 25;
+    }
+
+    .letter-card-container.is-visible {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 20px;
+      padding: clamp(1.4rem, 4.5vw, 2.8rem);
+      border: 2px solid var(--paper-border);
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.6),
+        0 0 42px var(--accent-glow);
+      max-height: 82vh;
+      overflow-y: auto;
+      background-image:
+        radial-gradient(rgba(180, 145, 90, 0.09) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(245, 235, 215, 0.35) 100%);
+      background-size: 20px 20px, 100% 100%;
+    }
+
+    .letter-frame {
+      border: 1px solid var(--paper-border);
+      border-radius: 14px;
+      padding: clamp(1.2rem, 3.8vw, 2.1rem);
+    }
+
+    .letter-body {
+      white-space: pre-wrap;
+      line-height: 2.05;
+      font-size: clamp(1.12rem, 2.5vw, 1.32rem);
+    }
+
+    /* =========================================================
+       5. FALLING HEARTS & PETALS ANIMATION
+       ========================================================= */
+    .falling-item {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      animation: fallDown linear forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       6. CUSTOMIZATION DRAWER (STRICT LAYERING)
+       ========================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 95;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(94vw, 445px);
+      background: #141019;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      color: #f3f4f6;
+      box-shadow: -18px 0 45px rgba(0, 0, 0, 0.65);
+      transform: translateX(100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0.35s ease;
+    }
+
+    .drawer-panel.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .toast-box.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+  </style>
+</head>
+<body data-theme="burgundy">
+
+  <!-- Decorative Background Layers (pointer-events: none) -->
+  <canvas id="fx-canvas"></canvas>
+  <div id="petals-layer"></div>
+
+  <!-- Floating Top Controls (z-index: 50) -->
+  <header class="top-bar">
+    <button
+      id="btn-open-drawer"
+      type="button"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold text-white border border-white/25 backdrop-blur-md shadow-xl transition hover:scale-105 active:scale-95"
+      style="background: var(--btn-bg);"
+    >
+      <span>تخصيص الجواب</span>
+      <span>✏️</span>
+    </button>
+
+    <button
+      id="btn-toggle-music"
+      type="button"
+      title="تشغيل أو كتم الموسيقى"
+      class="flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-semibold text-white bg-black/40 border border-white/25 backdrop-blur-md shadow-xl transition hover:bg-black/60 active:scale-95"
+    >
+      <span id="music-icon">🔇</span>
+      <span class="hidden sm:inline">الموسيقى</span>
+    </button>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main class="stage">
+    <!-- Sealed Envelope View -->
+    <section id="envelope-stage" class="envelope-stage">
+      <div class="text-center mb-7">
+        <span
+          class="inline-block px-4 py-1 rounded-full text-xs font-bold tracking-wider mb-2 border border-white/20 bg-white/10 backdrop-blur-sm"
+          style="color: var(--accent);"
+        >
+          2027 ✨
+        </span>
+        <h1 id="stage-occasion-title" class="font-amiri text-3xl sm:text-4xl font-bold text-white drop-shadow-md">
+          سنة جديدة سعيدة 2027 ✨
+        </h1>
+      </div>
+
+      <!-- Clickable 3D Envelope -->
+      <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="اضغط لفتح جواب الحب">
+        <div class="envelope-box">
+          <!-- Peeking Paper -->
+          <div class="envelope-letter-peek">
+            <div class="w-12 h-1 rounded-full mb-3 opacity-40" style="background: var(--paper-border);"></div>
+            <p id="peek-title" class="font-amiri text-lg font-bold opacity-85">سنة جديدة سعيدة 2027 ✨</p>
+            <div class="w-3/4 h-2 rounded bg-black/5 mt-3"></div>
+            <div class="w-2/3 h-2 rounded bg-black/5 mt-2"></div>
+          </div>
+
+          <!-- Pocket -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+          <div class="envelope-trim"></div>
+
+          <!-- Animated Top Flap -->
+          <div class="envelope-flap"></div>
+
+          <!-- Recipient Name Plate -->
+          <div class="recipient-plate">
+            <span class="text-xs opacity-85 ml-1" style="color: var(--accent);">إلى:</span>
+            <span id="envelope-recipient" class="font-amiri text-lg font-bold text-white">حبيبتي</span>
+          </div>
+
+          <!-- Wax Seal -->
+          <div class="wax-seal">
+            <span class="text-lg leading-none">❤️</span>
+            <span class="text-[11px] font-extrabold tracking-wider mt-0.5">2027</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="pulse-hint">اضغط على الظرف لفتح الجواب 💌</p>
+    </section>
+
+    <!-- Expanded Love Letter Card -->
+    <article id="letter-card-container" class="letter-card-container" aria-hidden="true">
+      <div class="letter-paper">
+        <div class="letter-frame">
+          <div class="text-center mb-5">
+            <div class="text-2xl mb-1">✨💌✨</div>
+            <h2 id="letter-title" class="font-amiri text-3xl sm:text-4xl font-bold leading-snug" style="color: var(--env-main);">
+              سنة جديدة سعيدة 2027 ✨
+            </h2>
+          </div>
+
+          <div class="mb-4 pb-3 border-b" style="border-color: var(--paper-border);">
+            <p class="font-amiri text-xl sm:text-2xl font-bold">
+              إلى <span id="letter-recipient">حبيبتي</span>،
+            </p>
+          </div>
+
+          <div id="letter-body" class="letter-body font-amiri mb-8"></div>
+
+          <div class="flex flex-col items-end pt-4 border-t" style="border-color: var(--paper-border);">
+            <span class="text-xs opacity-65 mb-1">بكل الحب،</span>
+            <p id="letter-signature" class="font-amiri text-2xl sm:text-3xl font-bold" style="color: var(--env-main);">
+              حبيبك للأبد ❤️
+            </p>
+          </div>
+        </div>
+
+        <!-- Card Actions -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="btn-close-letter"
+            type="button"
+            class="px-5 py-2.5 rounded-full text-sm font-bold text-white shadow-md transition hover:scale-105 active:scale-95"
+            style="background: var(--env-main);"
+          >
+            إغلاق الجواب ✉️
+          </button>
+          <button
+            id="btn-replay-fx"
+            type="button"
+            class="px-5 py-2.5 rounded-full text-sm font-bold border-2 transition hover:scale-105 active:scale-95"
+            style="border-color: var(--env-main); color: var(--env-main);"
+          >
+            احتفال تاني 🎆
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Customization Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <!-- Customization Drawer Panel -->
+  <aside id="customize-drawer" class="drawer-panel" aria-label="لوحة تخصيص الجواب">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <div>
+        <h2 class="text-lg font-bold text-white">تخصيص الجواب ✏️</h2>
+        <p class="text-xs text-gray-400">عدّل الكلام، الألوان، وإشعارات الفتح</p>
+      </div>
+      <button
+        id="btn-close-drawer"
+        type="button"
+        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
+        aria-label="إغلاق"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Form -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+      <!-- Occasion Title -->
+      <div>
+        <label for="inp-title" class="block text-sm font-semibold text-gray-200 mb-1.5">عنوان المناسبة</label>
+        <input
+          id="inp-title"
+          type="text"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400 text-sm"
+          placeholder="سنة جديدة سعيدة 2027 ✨"
+        />
+      </div>
+
+      <!-- Recipient Name -->
+      <div>
+        <label for="inp-recipient" class="block text-sm font-semibold text-gray-200 mb-1.5">اسم المستلم</label>
+        <input
+          id="inp-recipient"
+          type="text"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400 text-sm"
+          placeholder="مثال: حبيبتي"
+        />
+      </div>
+
+      <!-- Message + 3 Templates -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="inp-message" class="block text-sm font-semibold text-gray-200">نص الجواب</label>
+          <span class="text-[11px] text-gray-400">نماذج جاهزة:</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button type="button" data-tpl="warm" class="tpl-btn px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-xs text-rose-200 transition">رومانسي دافئ ❤️</button>
+          <button type="button" data-tpl="poetic" class="tpl-btn px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/30 text-xs text-purple-200 transition">شاعري ✨</button>
+          <button type="button" data-tpl="egyptian" class="tpl-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-xs text-amber-200 transition">مصري لطيف 💛</button>
+        </div>
+        <textarea
+          id="inp-message"
+          rows="5"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400 text-sm leading-relaxed"
+          placeholder="اكتب رسالتك هنا..."
+        ></textarea>
+      </div>
+
+      <!-- Signature -->
+      <div>
+        <label for="inp-signature" class="block text-sm font-semibold text-gray-200 mb-1.5">التوقيع</label>
+        <input
+          id="inp-signature"
+          type="text"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400 text-sm"
+          placeholder="حبيبك للأبد ❤️"
+        />
+      </div>
+
+      <!-- 4 Color Themes -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-200 mb-2">ثيم الألوان</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-theme-btn="burgundy" class="theme-swatch p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
+            <div class="w-6 h-6 rounded-full mx-auto mb-1 border border-amber-300" style="background: linear-gradient(135deg, #821d30, #f0cc78);"></div>
+            <span class="text-xs block">عنابي وذهبي</span>
+          </button>
+          <button type="button" data-theme-btn="navy" class="theme-swatch p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
+            <div class="w-6 h-6 rounded-full mx-auto mb-1 border border-amber-200" style="background: linear-gradient(135deg, #1b386e, #f3d285);"></div>
+            <span class="text-xs block">ليل ملكي</span>
+          </button>
+          <button type="button" data-theme-btn="rose" class="theme-swatch p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
+            <div class="w-6 h-6 rounded-full mx-auto mb-1 border border-pink-200" style="background: linear-gradient(135deg, #b04668, #ffd4df);"></div>
+            <span class="text-xs block">وردي ناعم</span>
+          </button>
+          <button type="button" data-theme-btn="emerald" class="theme-swatch p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
+            <div class="w-6 h-6 rounded-full mx-auto mb-1 border border-amber-200" style="background: linear-gradient(135deg, #145743, #eed28c);"></div>
+            <span class="text-xs block">زمردي ليلي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Effects & Audio Toggles -->
+      <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+        <p class="text-sm font-semibold text-gray-200">المؤثرات والموسيقى ✨</p>
+        <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+          <span>الألعاب النارية 🎆</span>
+          <input id="inp-fireworks" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+          <span>القلوب والورد ❤️🌹</span>
+          <input id="inp-petals" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+          <span>الموسيقى الهادية 🎵</span>
+          <input id="inp-music" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+        </label>
+      </div>
+
+      <!-- Open-Tracking Notifications Section -->
+      <div class="p-3.5 rounded-xl bg-amber-500/5 border border-amber-400/25 space-y-3">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-sm font-bold text-amber-300">إشعارات الفتح 🔔</span>
+          <input id="inp-notify-enabled" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+        </label>
+        <p class="text-[11px] text-gray-400 leading-relaxed">
+          يوصلك إشعار فوري بالوقت ونوع الجهاز أول ما الشخص التاني يفتح رابط الجواب أو الملف المحمّل (مش أثناء المعاينة).
+        </p>
+
+        <div id="notify-fields" class="space-y-3 pt-2 border-t border-white/10">
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+              <input id="inp-notify-visit" type="checkbox" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+              <span>إشعار عند دخول الرابط</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+              <input id="inp-notify-open" type="checkbox" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+              <span>إشعار عند فتح الظرف 💌</span>
+            </label>
+          </div>
+
+          <!-- ntfy.sh -->
+          <div class="p-3 rounded-lg bg-black/35 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">1. ntfy.sh (الأسهل)</span>
+              <button
+                id="btn-gen-ntfy"
+                type="button"
+                class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/30 transition"
+              >
+                توليد اسم عشوائي 🎲
+              </button>
+            </div>
+            <input
+              id="inp-ntfy-topic"
+              type="text"
+              dir="ltr"
+              class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 text-xs"
+              placeholder="love-2027-xxxxxx"
+            />
+            <button
+              id="btn-test-ntfy"
+              type="button"
+              class="w-full py-1.5 rounded-lg text-xs font-bold bg-emerald-600/85 hover:bg-emerald-600 text-white transition"
+            >
+              تجربة الإشعار 🚀
+            </button>
+            <p id="status-ntfy" class="text-[11px] text-gray-300 min-h-[1rem]"></p>
+          </div>
+
+          <!-- Telegram Bot -->
+          <div class="p-3 rounded-lg bg-black/35 border border-white/10 space-y-2">
+            <span class="block text-xs font-bold text-sky-300">2. بوت تليجرام (Telegram)</span>
+            <input
+              id="inp-tg-token"
+              type="text"
+              dir="ltr"
+              class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-sky-400 text-xs"
+              placeholder="Bot Token"
+            />
+            <input
+              id="inp-tg-chatid"
+              type="text"
+              dir="ltr"
+              class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-sky-400 text-xs"
+              placeholder="Chat ID"
+            />
+            <button
+              id="btn-test-tg"
+              type="button"
+              class="w-full py-1.5 rounded-lg text-xs font-bold bg-sky-600/85 hover:bg-sky-600 text-white transition"
+            >
+              تجربة الإشعار ✈️
+            </button>
+            <p id="status-tg" class="text-[11px] text-gray-300 min-h-[1rem]"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fallback Share Link Box (shown if clipboard copy is blocked) -->
+      <div id="fallback-link-box" class="hidden p-3 rounded-xl bg-white/10 border border-amber-400/40 space-y-1.5">
+        <p class="text-xs font-bold text-amber-300">انسخ الرابط يدوياً:</p>
+        <input id="fallback-link-input" type="text" dir="ltr" readonly class="w-full px-2.5 py-1.5 rounded bg-black/50 text-xs text-white border border-white/20" />
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-4 border-t border-white/10 bg-black/35 space-y-2.5">
+      <button
+        id="btn-save-preview"
+        type="button"
+        class="w-full py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-l from-rose-600 to-amber-600 hover:brightness-110 shadow-lg transition active:scale-[0.98]"
+      >
+        حفظ ومعاينة ✨
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          id="btn-copy-link"
+          type="button"
+          class="py-2.5 px-2 rounded-xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-[0.98]"
+        >
+          نسخ رابط الإرسال 🔗
+        </button>
+        <button
+          id="btn-download-html"
+          type="button"
+          class="py-2.5 px-2 rounded-xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-[0.98]"
+        >
+          تحميل ملف HTML مستقل 📥
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="toast-box">
+    <div id="toast-text" class="px-5 py-2.5 rounded-full bg-gray-900/95 text-white text-sm font-bold border border-white/20 shadow-2xl">
+      تم الحفظ بنجاح ✨
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. TEMPLATES & DEFAULT CONFIGURATION
+         ========================================================= */
+      const TEMPLATES = {
+        warm: 'مع بداية سنة جديدة 2027، حبيت أقولك إنك أجمل حاجة حصلتلي في حياتي.\n\nكل يوم بيعدي وإنتِ جنبي بيكون ليه طعم ومعنى تاني، ووجودك هو السبب في كل ضحكة حلوة وكل لحظة دافية عشتها.\n\nبتمنى السنة الجديدة تكون مليانة فرحة وراحة بال لينا سوا.. وكل سنة وإنتِ حبيبتي ونور عيني.',
+        poetic: 'يا أجمل بداية لكل عام، ويا أدفأ وطن يسكنه قلبي..\n\nها هي سنة 2027 تفتح أبوابها، ولا أمنية لي فيها سوى أن تبقين بقربي، تضيئين أيامي بابتسامتك، وتملئين عالمي بالسكينة والحب.\n\nكل عام وأنتِ القصيدة الأجمل في حياتي.',
+        egyptian: 'كل سنة وإنتِ طيبة يا أحلى حاجة في الدنيا ❤️\n\nسنة 2027 داخلة علينا، وأنا مش عايز منها أي حاجة غير إنك تفضلي جنبي وبخير ومبسوطة دايماً.\n\nشكراً على كل لحظة حلوة عشناها سوا، ويا رب السنة دي تكون أحلى علينا ونحقق فيها كل اللي بنحلم بيه سوا يا روح قلبي.'
+      };
+
+      const DEFAULT_CONFIG = {
+        title: 'سنة جديدة سعيدة 2027 ✨',
+        recipient: 'حبيبتي',
+        message: TEMPLATES.warm,
+        signature: 'حبيبك للأبد ❤️',
+        theme: 'burgundy',
+        fireworks: true,
+        petals: true,
+        music: true,
+        notify: {
+          enabled: false,
+          onVisit: false,
+          onOpen: true,
+          ntfyTopic: '',
+          tgToken: '',
+          tgChatId: ''
+        },
+        viewOnly: false
+      };
+
+      const STORAGE_KEY = 'love_letter_2027_clean_v1';
+      let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      let isEnvelopeOpen = false;
+      let isMusicPlaying = false;
+      let notifiedFlags = {};
+
+      /* =========================================================
+         2. DOM ELEMENT REFERENCES
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        body: document.body,
+        canvas: $('fx-canvas'),
+        petalsLayer: $('petals-layer'),
+        btnOpenDrawer: $('btn-open-drawer'),
+        btnToggleMusic: $('btn-toggle-music'),
+        musicIcon: $('music-icon'),
+        envelopeStage: $('envelope-stage'),
+        stageOccasionTitle: $('stage-occasion-title'),
+        envelopeWrapper: $('envelope-wrapper'),
+        peekTitle: $('peek-title'),
+        envelopeRecipient: $('envelope-recipient'),
+        letterCard: $('letter-card-container'),
+        letterTitle: $('letter-title'),
+        letterRecipient: $('letter-recipient'),
+        letterBody: $('letter-body'),
+        letterSignature: $('letter-signature'),
+        btnCloseLetter: $('btn-close-letter'),
+        btnReplayFx: $('btn-replay-fx'),
+        drawerBackdrop: $('drawer-backdrop'),
+        drawerPanel: $('customize-drawer'),
+        btnCloseDrawer: $('btn-close-drawer'),
+        inpTitle: $('inp-title'),
+        inpRecipient: $('inp-recipient'),
+        inpMessage: $('inp-message'),
+        inpSignature: $('inp-signature'),
+        inpFireworks: $('inp-fireworks'),
+        inpPetals: $('inp-petals'),
+        inpMusic: $('inp-music'),
+        inpNotifyEnabled: $('inp-notify-enabled'),
+        notifyFields: $('notify-fields'),
+        inpNotifyVisit: $('inp-notify-visit'),
+        inpNotifyOpen: $('inp-notify-open'),
+        inpNtfyTopic: $('inp-ntfy-topic'),
+        btnGenNtfy: $('btn-gen-ntfy'),
+        btnTestNtfy: $('btn-test-ntfy'),
+        statusNtfy: $('status-ntfy'),
+        inpTgToken: $('inp-tg-token'),
+        inpTgChatId: $('inp-tg-chatid'),
+        btnTestTg: $('btn-test-tg'),
+        statusTg: $('status-tg'),
+        fallbackLinkBox: $('fallback-link-box'),
+        fallbackLinkInput: $('fallback-link-input'),
+        btnSavePreview: $('btn-save-preview'),
+        btnCopyLink: $('btn-copy-link'),
+        btnDownloadHtml: $('btn-download-html'),
+        toastBox: $('toast-box'),
+        toastText: $('toast-text')
+      };
+
+      /* =========================================================
+         3. SAFE HELPERS (STORAGE, BASE64, CLIPBOARD, TOAST)
+         ========================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastText.textContent = msg;
+        els.toastBox.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toastBox.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function encodeBase64Unicode(obj) {
+        try {
+          return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeBase64Unicode(str) {
+        try {
+          return JSON.parse(decodeURIComponent(escape(atob(str))));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeCopyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (e) {}
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (e) {}
+
+        return false;
+      }
+
+      function mergeConfig(raw) {
+        const src = raw || {};
+        return {
+          title: src.title || DEFAULT_CONFIG.title,
+          recipient: src.recipient || DEFAULT_CONFIG.recipient,
+          message: src.message || DEFAULT_CONFIG.message,
+          signature: src.signature || DEFAULT_CONFIG.signature,
+          theme: src.theme || DEFAULT_CONFIG.theme,
+          fireworks: src.fireworks !== false,
+          petals: src.petals !== false,
+          music: src.music !== false,
+          viewOnly: Boolean(src.viewOnly),
+          notify: {
+            enabled: Boolean(src.notify && src.notify.enabled),
+            onVisit: Boolean(src.notify && src.notify.onVisit),
+            onOpen: src.notify ? src.notify.onOpen !== false : true,
+            ntfyTopic: (src.notify && src.notify.ntfyTopic) || '',
+            tgToken: (src.notify && src.notify.tgToken) || '',
+            tgChatId: (src.notify && src.notify.tgChatId) || ''
+          }
+        };
+      }
+
+      function loadConfig() {
+        // 1. Baked-in standalone HTML config
+        if (window.__BAKED_LETTER_CONFIG__) {
+          config = mergeConfig(window.__BAKED_LETTER_CONFIG__);
+          config.viewOnly = true;
+          return;
+        }
+
+        // 2. URL Hash (#v=...)
+        try {
+          const hash = window.location.hash || '';
+          if (hash.indexOf('#v=') === 0) {
+            const parsed = decodeBase64Unicode(hash.slice(3));
+            if (parsed) {
+              config = mergeConfig(parsed);
+              config.viewOnly = true;
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // 3. LocalStorage
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            config = mergeConfig(JSON.parse(saved));
+            config.viewOnly = false;
+          }
+        } catch (e) {}
+      }
+
+      function updateNotifyFieldsState() {
+        const on = els.inpNotifyEnabled.checked;
+        els.notifyFields.style.opacity = on ? '1' : '0.45';
+        els.notifyFields.style.pointerEvents = on ? 'auto' : 'none';
+      }
+
+      function renderUI() {
+        els.body.setAttribute('data-theme', config.theme || 'burgundy');
+        document.title = config.title;
+
+        els.stageOccasionTitle.textContent = config.title;
+        els.peekTitle.textContent = config.title;
+        els.envelopeRecipient.textContent = config.recipient;
+
+        els.letterTitle.textContent = config.title;
+        els.letterRecipient.textContent = config.recipient;
+        els.letterBody.textContent = config.message;
+        els.letterSignature.textContent = config.signature;
+
+        // Hide customize button in recipient mode
+        els.btnOpenDrawer.style.display = config.viewOnly ? 'none' : 'flex';
+
+        // Sync form inputs
+        els.inpTitle.value = config.title;
+        els.inpRecipient.value = config.recipient;
+        els.inpMessage.value = config.message;
+        els.inpSignature.value = config.signature;
+        els.inpFireworks.checked = config.fireworks;
+        els.inpPetals.checked = config.petals;
+        els.inpMusic.checked = config.music;
+
+        els.inpNotifyEnabled.checked = config.notify.enabled;
+        els.inpNotifyVisit.checked = config.notify.onVisit;
+        els.inpNotifyOpen.checked = config.notify.onOpen;
+        els.inpNtfyTopic.value = config.notify.ntfyTopic;
+        els.inpTgToken.value = config.notify.tgToken;
+        els.inpTgChatId.value = config.notify.tgChatId;
+        updateNotifyFieldsState();
+
+        // Highlight active theme swatch
+        document.querySelectorAll('.theme-swatch').forEach(function (btn) {
+          const active = btn.getAttribute('data-theme-btn') === config.theme;
+          btn.style.borderColor = active ? '#fbbf24' : 'rgba(255,255,255,0.15)';
+          btn.style.background = active ? 'rgba(251, 191, 36, 0.16)' : 'rgba(255,255,255,0.05)';
+        });
+      }
+
+      function readFormConfig() {
+        return mergeConfig({
+          title: els.inpTitle.value.trim() || DEFAULT_CONFIG.title,
+          recipient: els.inpRecipient.value.trim() || DEFAULT_CONFIG.recipient,
+          message: els.inpMessage.value.trim() || DEFAULT_CONFIG.message,
+          signature: els.inpSignature.value.trim() || DEFAULT_CONFIG.signature,
+          theme: config.theme,
+          fireworks: els.inpFireworks.checked,
+          petals: els.inpPetals.checked,
+          music: els.inpMusic.checked,
+          viewOnly: false,
+          notify: {
+            enabled: els.inpNotifyEnabled.checked,
+            onVisit: els.inpNotifyVisit.checked,
+            onOpen: els.inpNotifyOpen.checked,
+            ntfyTopic: els.inpNtfyTopic.value.trim(),
+            tgToken: els.inpTgToken.value.trim(),
+            tgChatId: els.inpTgChatId.value.trim()
+          }
+        });
+      }
+
+      /* =========================================================
+         4. OPEN-TRACKING NOTIFICATIONS (ntfy.sh & Telegram)
+         ========================================================= */
+      function getDeviceText() {
+        const ua = navigator.userAgent || '';
+        return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ? 'موبايل 📱' : 'كمبيوتر 💻';
+      }
+
+      function getArabicTimestamp() {
+        try {
+          return new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+        } catch (e) {
+          return new Date().toLocaleString();
+        }
+      }
+
+      function sendNtfy(topic, text) {
+        try {
+          const clean = topic.replace(/[^a-zA-Z0-9_-]/g, '');
+          if (!clean) return Promise.reject(new Error('اسم غير صالح'));
+          return fetch('https://ntfy.sh/' + encodeURIComponent(clean), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+            body: text,
+            keepalive: true
+          });
+        } catch (e) {
+          return Promise.reject(e);
+        }
+      }
+
+      function sendTelegram(token, chatId, text) {
+        try {
+          if (!token || !chatId) return Promise.reject(new Error('بيانات ناقصة'));
+          return fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: text }),
+            keepalive: true
+          });
+        } catch (e) {
+          return Promise.reject(e);
+        }
+      }
+
+      function fireAutoNotification(type) {
+        if (!config.viewOnly) return;
+        if (!config.notify || !config.notify.enabled) return;
+        if (type === 'visit' && !config.notify.onVisit) return;
+        if (type === 'open' && !config.notify.onOpen) return;
+
+        if (notifiedFlags[type]) return;
+        notifiedFlags[type] = true;
+
+        try {
+          const key = 'ny2027_notified_' + type;
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, '1');
+        } catch (e) {}
+
+        const actionText = type === 'open'
+          ? 'فتحت الظرف وبتقرأ الجواب دلوقتي! 💌✨'
+          : 'دخلت على رابط الجواب 👀✨';
+
+        const msg = [
+          '🔔 إشعار جواب السنة الجديدة 2027',
+          'الحالة: ' + actionText,
+          'المستلم: ' + config.recipient,
+          'الوقت: ' + getArabicTimestamp(),
+          'الجهاز: ' + getDeviceText()
+        ].join('\n');
+
+        if (config.notify.ntfyTopic) {
+          sendNtfy(config.notify.ntfyTopic, msg).catch(function () {});
+        }
+        if (config.notify.tgToken && config.notify.tgChatId) {
+          sendTelegram(config.notify.tgToken, config.notify.tgChatId, msg).catch(function () {});
+        }
+      }
+
+      /* =========================================================
+         5. WEB AUDIO API ROMANTIC MUSIC BOX
+         ========================================================= */
+      let audioCtx = null;
+      let musicTimer = null;
+      let noteIdx = 0;
+
+      const MELODY = [
+        523.25, 659.25, 783.99, 987.77, 783.99, 659.25,
+        440.00, 523.25, 659.25, 783.99, 659.25, 523.25,
+        349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+        392.00, 493.88, 587.33, 659.25, 587.33, 493.88
+      ];
+
+      function playNote(freq) {
+        try {
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        } catch (e) {}
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (musicTimer) clearInterval(musicTimer);
+          playNote(MELODY[noteIdx % MELODY.length]);
+          noteIdx++;
+          musicTimer = setInterval(function () {
+            playNote(MELODY[noteIdx % MELODY.length]);
+            noteIdx++;
+          }, 620);
+          isMusicPlaying = true;
+          els.musicIcon.textContent = '🔊';
+        } catch (e) {}
+      }
+
+      function stopMusic() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+        isMusicPlaying = false;
+        els.musicIcon.textContent = '🔇';
+      }
+
+      /* =========================================================
+         6. CANVAS STARFIELD & FIREWORKS + FALLING PETALS
+         ========================================================= */
+      const ctx = els.canvas.getContext('2d');
+      let cw = 0;
+      let ch = 0;
+      const stars = [];
+      const sparks = [];
+
+      function resizeCanvas() {
+        cw = els.canvas.width = window.innerWidth;
+        ch = els.canvas.height = window.innerHeight;
+        stars.length = 0;
+        const count = Math.min(120, Math.floor((cw * ch) / 9500));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: Math.random() * 1.6 + 0.4,
+            a: Math.random(),
+            da: Math.random() * 0.015 + 0.004
+          });
+        }
+      }
+
+      function burstFirework(x, y) {
+        const palette = ['#ffd700', '#ff6b8b', '#e2c6ff', '#ffffff', '#ff9f43'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < 34; i++) {
+          const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+          const speed = Math.random() * 4.2 + 1.4;
+          sparks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            a: 1,
+            decay: Math.random() * 0.015 + 0.01,
+            size: Math.random() * 2.4 + 1.2,
+            color: color
+          });
+        }
+      }
+
+      function spawnFallingHeartsAndPetals() {
+        const symbols = ['❤️', '🌹', '✨', '💖', '🌸'];
+        for (let i = 0; i < 24; i++) {
+          const node = document.createElement('span');
+          node.className = 'falling-item';
+          node.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          node.style.left = Math.random() * 100 + 'vw';
+          node.style.fontSize = (Math.random() * 14 + 14) + 'px';
+          node.style.animationDuration = (Math.random() * 3.5 + 4) + 's';
+          node.style.animationDelay = (Math.random() * 1.2) + 's';
+          node.style.setProperty('--drift', ((Math.random() - 0.5) * 120) + 'px');
+          els.petalsLayer.appendChild(node);
+          setTimeout(function () {
+            if (node.parentNode) node.parentNode.removeChild(node);
+          }, 9000);
+        }
+      }
+
+      function triggerCelebration() {
+        if (config.fireworks) {
+          burstFirework(cw * 0.25, ch * 0.28);
+          setTimeout(function () { burstFirework(cw * 0.75, ch * 0.25); }, 250);
+          setTimeout(function () { burstFirework(cw * 0.5, ch * 0.2); }, 520);
+        }
+        if (config.petals) {
+          spawnFallingHeartsAndPetals();
+        }
+      }
+
+      function animateLoop() {
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.a += s.da;
+          if (s.a >= 1 || s.a <= 0.15) s.da *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 245, 215, ' + Math.max(0.1, Math.min(1, s.a)) + ')';
+          ctx.fill();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.a -= p.decay;
+          if (p.a <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.vx *= 0.985;
+          ctx.globalAlpha = p.a;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      /* =========================================================
+         7. ENVELOPE & DRAWER INTERACTIONS
+         ========================================================= */
+      function openEnvelope() {
+        if (isEnvelopeOpen) return;
+        isEnvelopeOpen = true;
+        els.envelopeWrapper.classList.add('is-open');
+
+        triggerCelebration();
+        fireAutoNotification('open');
+        if (config.music && !isMusicPlaying) {
+          startMusic();
+        }
+
+        setTimeout(function () {
+          els.envelopeStage.classList.add('is-hidden');
+          els.letterCard.classList.add('is-visible');
+          els.letterCard.setAttribute('aria-hidden', 'false');
+        }, 780);
+      }
+
+      function closeEnvelope() {
+        if (!isEnvelopeOpen) return;
+        isEnvelopeOpen = false;
+        els.letterCard.classList.remove('is-visible');
+        els.letterCard.setAttribute('aria-hidden', 'true');
+
+        setTimeout(function () {
+          els.envelopeStage.classList.remove('is-hidden');
+          setTimeout(function () {
+            els.envelopeWrapper.classList.remove('is-open');
+          }, 80);
+        }, 300);
+      }
+
+      function openDrawer() {
+        els.drawerBackdrop.classList.add('is-open');
+        els.drawerPanel.classList.add('is-open');
+      }
+
+      function closeDrawer() {
+        els.drawerBackdrop.classList.remove('is-open');
+        els.drawerPanel.classList.remove('is-open');
+      }
+
+      /* =========================================================
+         8. EVENT LISTENERS
+         ========================================================= */
+      els.envelopeWrapper.addEventListener('click', openEnvelope);
+      els.envelopeWrapper.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      els.btnCloseLetter.addEventListener('click', closeEnvelope);
+      els.btnReplayFx.addEventListener('click', triggerCelebration);
+
+      els.btnOpenDrawer.addEventListener('click', openDrawer);
+      els.btnCloseDrawer.addEventListener('click', closeDrawer);
+      els.drawerBackdrop.addEventListener('click', closeDrawer);
+
+      els.btnToggleMusic.addEventListener('click', function () {
+        if (isMusicPlaying) {
+          stopMusic();
+        } else {
+          config.music = true;
+          els.inpMusic.checked = true;
+          startMusic();
+        }
+      });
+
+      // Templates
+      document.querySelectorAll('.tpl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-tpl');
+          if (TEMPLATES[key]) {
+            els.inpMessage.value = TEMPLATES[key];
+            showToast('تم تعبئة النموذج الجاهز ✨');
+          }
+        });
+      });
+
+      // Theme Swatches
+      document.querySelectorAll('.theme-swatch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          config.theme = btn.getAttribute('data-theme-btn');
+          renderUI();
+        });
+      });
+
+      // Notify Toggle & Generators
+      els.inpNotifyEnabled.addEventListener('change', updateNotifyFieldsState);
+
+      els.btnGenNtfy.addEventListener('click', function () {
+        const rand = Math.random().toString(36).substring(2, 8);
+        els.inpNtfyTopic.value = 'love-2027-' + rand;
+        els.inpNotifyEnabled.checked = true;
+        updateNotifyFieldsState();
+        showToast('تم توليد اسم Topic عشوائي 🎲');
+      });
+
+      els.btnTestNtfy.addEventListener('click', function () {
+        const topic = els.inpNtfyTopic.value.trim();
+        if (!topic) {
+          els.statusNtfy.textContent = 'اكتب اسم الـ Topic الأول أو اضغط توليد عشوائي.';
+          return;
+        }
+        els.statusNtfy.textContent = 'جاري إرسال إشعار تجريبي...';
+        sendNtfy(topic, '✅ إشعار تجريبي من جواب السنة الجديدة 2027!\nالوقت: ' + getArabicTimestamp())
+          .then(function (res) {
+            els.statusNtfy.textContent = res.ok ? '✅ تم الإرسال بنجاح! تأكد من تطبيق ntfy.' : '❌ فشل الإرسال، تأكد من اسم الـ Topic.';
+          })
+          .catch(function () {
+            els.statusNtfy.textContent = '❌ تعذر الاتصال بـ ntfy.sh.';
+          });
+      });
+
+      els.btnTestTg.addEventListener('click', function () {
+        const token = els.inpTgToken.value.trim();
+        const chatId = els.inpTgChatId.value.trim();
+        if (!token || !chatId) {
+          els.statusTg.textContent = 'اكتب الـ Bot Token والـ Chat ID الأول.';
+          return;
+        }
+        els.statusTg.textContent = 'جاري الإرسال على تليجرام...';
+        sendTelegram(token, chatId, '✅ إشعار تجريبي من جواب السنة الجديدة 2027!\nالوقت: ' + getArabicTimestamp())
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            els.statusTg.textContent = data && data.ok ? '✅ وصلت رسالة تليجرام بنجاح!' : '❌ تأكد من التوكن والـ Chat ID وإنك عملت Start للبوت.';
+          })
+          .catch(function () {
+            els.statusTg.textContent = '❌ تعذر الاتصال بتليجرام.';
+          });
+      });
+
+      // Save & Preview
+      els.btnSavePreview.addEventListener('click', function () {
+        config = readFormConfig();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+        } catch (e) {}
+        renderUI();
+        closeDrawer();
+        showToast('تم الحفظ والمعاينة بنجاح ✨');
+      });
+
+      // Copy Share Link
+      els.btnCopyLink.addEventListener('click', function () {
+        const shareCfg = readFormConfig();
+        shareCfg.viewOnly = true;
+        const encoded = encodeBase64Unicode(shareCfg);
+        const base = window.location.href.split('#')[0];
+        const url = base + '#v=' + encoded;
+
+        if (safeCopyText(url)) {
+          els.fallbackLinkBox.classList.add('hidden');
+          showToast('تم نسخ رابط الإرسال بنجاح 💌');
+        } else {
+          els.fallbackLinkInput.value = url;
+          els.fallbackLinkBox.classList.remove('hidden');
+          els.fallbackLinkInput.select();
+          showToast('انسخ الرابط من الخانة بالأسفل 🔗');
+        }
+      });
+
+      // Download Standalone HTML (ZERO literal closing script tags in JS)
+      els.btnDownloadHtml.addEventListener('click', function () {
+        const exportCfg = readFormConfig();
+        exportCfg.viewOnly = true;
+
+        const clone = document.documentElement.cloneNode(true);
+        const bakedEl = clone.querySelector('#baked-config-script');
+        if (bakedEl) {
+          bakedEl.textContent = 'window.__BAKED_LETTER_CONFIG__ = ' + JSON.stringify(exportCfg) + ';';
+        }
+
+        // Clean UI state in exported clone
+        const cDrawer = clone.querySelector('#customize-drawer');
+        const cBackdrop = clone.querySelector('#drawer-backdrop');
+        const cBtn = clone.querySelector('#btn-open-drawer');
+        const cEnvStage = clone.querySelector('#envelope-stage');
+        const cEnvWrap = clone.querySelector('#envelope-wrapper');
+        const cCard = clone.querySelector('#letter-card-container');
+        if (cDrawer) cDrawer.classList.remove('is-open');
+        if (cBackdrop) cBackdrop.classList.remove('is-open');
+        if (cBtn) cBtn.style.display = 'none';
+        if (cEnvStage) cEnvStage.classList.remove('is-hidden');
+        if (cEnvWrap) cEnvWrap.classList.remove('is-open');
+        if (cCard) cCard.classList.remove('is-visible');
+
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = 'جواب-حب-2027.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(blobUrl);
+
+        showToast('تم تحميل ملف الجواب المستقل 📥');
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* =========================================================
+         9. IMMEDIATE INITIALIZATION
+         ========================================================= */
+      loadConfig();
+      renderUI();
+      resizeCanvas();
+      animateLoop();
+      fireAutoNotification('visit');
+    })();
+  </script>
+</body>
+</html>
